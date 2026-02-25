@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const prompt = require("prompt-sync")();
+
+function menu() {
+    console.log("\n===== MENU TÍNH TOÁN =====");
+    console.log("1. Cộng hai số");
+    console.log("2. Trừ hai số");
+    console.log("3. Nhân hai số");
+    console.log("4. Chia hai số");
+    console.log("5. Thoát");
+}
+
+while (true) {
+    menu();
+    let choice = prompt("Chọn chức năng (1-5): ");
+
+    if (choice === "5") {
+        console.log("Thoát chương trình.");
+        break;
+    }
+
+    if (["1", "2", "3", "4"].includes(choice)) {
+        let a = +prompt("Nhập số thứ nhất: ");
+        let b = +prompt("Nhập số thứ hai: ");
+
+        if (isNaN(a) || isNaN(b)) {
+            console.log("Vui lòng nhập số hợp lệ!");
+            continue;
+        }
+
+        switch (choice) {
+            case "1":
+                console.log("Kết quả:", a + b);
+                break;
+            case "2":
+                console.log("Kết quả:", a - b);
+                break;
+            case "3":
+                console.log("Kết quả:", a * b);
+                break;
+            case "4":
+                if (b === 0) {
+                    console.log("Không thể chia cho 0!");
+                } else {
+                    console.log("Kết quả:", a / b);
+                }
+                break;
+        }
+    } else {
+        console.log("Lựa chọn không hợp lệ. Vui lòng chọn lại!");
+    }
+}
+    </script>
+</body>
+</html>
